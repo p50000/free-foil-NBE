@@ -1,20 +1,2 @@
 packages: .
-
--- The project targets base 4.20 (GHC 9.10).
 with-compiler: ghc-9.10.3
-
--- Track free-foil's git HEAD rather than the Hackage release, so that
--- upstream changes made for this project are usable as soon as they land.
-
--- Build the test suite and benchmark as part of `cabal build all` (and CI),
--- not only under `cabal test` / `cabal bench`.
-tests: True
-benchmarks: True
-
--- Optimise every component, including the library where `nf`/`nfSubst` live, so
--- the benchmark measures -O2 code end to end (cabal defaults to -O1).
-optimization: 2
-
--- doctest spawns GHCi to run the examples, and needs cabal to emit a package
--- environment file so that GHCi sees the project's libraries.
-write-ghc-environment-files: always
