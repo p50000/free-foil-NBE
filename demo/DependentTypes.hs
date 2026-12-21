@@ -303,7 +303,7 @@ instance HasDefinitions Typing FFPattern Sig where
     case entryValue (lookupName x (typingEntries typing)) of
       Just value -> NbE.vglued x value
       Nothing    -> NbE.vvar x
-  contextUnfolding _ typing folded unfolded = case typingUnfolding typing of
+  contextUnfolding _ typing _ folded unfolded = case typingUnfolding typing of
     Folded   -> folded
     Unfolded -> unfolded
 

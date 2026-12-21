@@ -311,9 +311,9 @@ test-suite doctests
     main-is:          Doctests.hs
     -- The demo's own dependencies are listed so that the package environment
     -- file cabal writes for GHCi holds them.
-    build-depends:    base ^>=4.20.2.0
+    build-depends:    base >=4.19 && <4.23
         , bifunctors
-        , containers ^>=0.7
+        , containers >=0.6.7 && <0.9
         , demo-parsing
         , dependent-types-demo
         , dependent-types-syntax
